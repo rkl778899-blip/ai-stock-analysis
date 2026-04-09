@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ai-stock-analysis-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: "*"
+
+  - type: web
+    name: ai-stock-analysis-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: VITE_API_BASE
+        sync: false
